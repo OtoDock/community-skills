@@ -13,11 +13,14 @@ rules are stricter.
    ([Agent Skills](https://agentskills.io) format).
 4. Write a `manifest.json` (schema below).
 5. Write a `README.md` (what it teaches, when agents use it, source/license).
-6. Run `python scripts/generate-registry.py`. It validates every package and
-   refreshes `registry.json`.
+6. Run `python scripts/generate-registry.py --validate`. It validates every
+   package. Leave `registry.json` out of the PR: a publish writes it.
 7. Open a PR.
 
-CI runs `scripts/generate-registry.py --check`. The validation is the same
+We apply an accepted pull request to the catalog ourselves and publish it, and then close the pull request. It is never merged here. A publish writes `registry.json` and signs it. From OtoDock 2.1, an install checks that signature.
+
+CI runs `scripts/generate-registry.py --validate` on a PR and fails one that
+changes `registry.json`. The validation is the same
 the OtoDock platform's installer enforces, so a package that passes here
 always installs cleanly.
 
@@ -155,7 +158,7 @@ reach installs via the weekly auto-update.
 
 ## PR review checklist
 
-- [ ] `generate-registry.py --check` passes
+- [ ] `generate-registry.py --validate` passes, and the PR leaves `registry.json` as it is
 - [ ] Skill body is instruction/reference only: nothing asks the agent to
       fetch-and-execute remote content, exfiltrate data, or bypass approvals
 - [ ] Description is a real activation trigger, and scoped (no "use for
