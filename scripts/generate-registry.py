@@ -35,6 +35,12 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 REGISTRY_PATH = REPO_ROOT / "registry.json"
+# A package's group on the catalog's page lives here, never in the package:
+# a field in manifest.json would change its manifest_hash, and every install
+# would be offered the package again as an update.
+GROUPS_PATH = REPO_ROOT / "groups.json"
+# The words the agents' and apps' categories use (agent-template.schema.json).
+GROUP_WORDS = ("productivity", "infrastructure", "creative", "research", "customer-support", "experimental")
 REGISTRY_VERSION = "1"
 PLATFORM_MIN_VERSION = "1.2.0"
 
@@ -187,7 +193,19 @@ def _derive_tags(manifest: dict) -> list[str]:
     return sorted(tags)
 
 
-def _entry_for_package(pkg_dir: Path) -> dict:
+def _groups() -> dict[str, str]:
+    """``groups.json``: each package's group. A word outside GROUP_WORDS
+    fails the generator; a package it does not name has none ("other")."""
+    if not GROUPS_PATH.is_file():
+        return {}
+    data = json.loads(GROUPS_PATH.read_text(encoding="utf-8"))
+    bad = {name: word for name, word in data.items() if word not in GROUP_WORDS}
+    if bad:
+        raise SystemExit(f"groups.json: {bad} is not one of {', '.join(GROUP_WORDS)}")
+    return data
+
+
+def _entry_for_package(pkg_dir: Path, groups: dict[str, str] | None = None) -> dict:
     manifest = _read_manifest(pkg_dir / "manifest.json")
     _validate(manifest, pkg_dir)
     has_icon = (pkg_dir / "icon.png").is_file()
@@ -232,11 +250,13 @@ def _entry_for_package(pkg_dir: Path) -> dict:
         "deprecated": bool(manifest.get("deprecated", False)),
         "patched": bool(manifest.get("patched", False)),
         "patch_note": manifest.get("patch_note"),
+        **({"group": (groups or {})[manifest["name"]]} if manifest["name"] in (groups or {}) else {}),
     }
 
 
 def _build_registry() -> dict:
-    skills = [_entry_for_package(d) for d in _iter_package_dirs()]
+    groups = _groups()
+    skills = [_entry_for_package(d, groups) for d in _iter_package_dirs()]
     seen_ids: dict[str, str] = {}
     for d in _iter_package_dirs():
         manifest = _read_manifest(d / "manifest.json")

@@ -1,6 +1,6 @@
 {
   "registry_version": "1",
-  "updated_at": "2026-12-16T09:27:18Z",
+  "updated_at": "2026-12-19T18:16:11Z",
   "platform_min_version": "1.2.0",
   "skills": [
     {
@@ -36,6 +36,7 @@
       "deprecated": false,
       "patched": false,
       "patch_note": null,
+      "group": "creative",
       "files_sha256": "4e48d245b60a53b7d2ed7d96575a0bb6b32b5dac3b4bf93b9346f4e5ede6b5f1"
     },
     {
@@ -70,6 +71,7 @@
       "deprecated": false,
       "patched": false,
       "patch_note": null,
+      "group": "infrastructure",
       "files_sha256": "268c91f6754cfd8da7a12a9cdc7447b44796e26b11ae7095b0b03ae8e275e9ce"
     },
     {
@@ -105,6 +107,7 @@
       "deprecated": false,
       "patched": false,
       "patch_note": null,
+      "group": "creative",
       "files_sha256": "6f6516ac41a792931d03d7b4af3444123b79f44ff91f83325bd3f5db2080db6f"
     },
     {
@@ -140,6 +143,7 @@
       "deprecated": false,
       "patched": false,
       "patch_note": null,
+      "group": "productivity",
       "files_sha256": "1c5c5f92693a5a5387ca8ceec2adea9e236e3a392cfc656b5f8682ec89993129"
     },
     {
@@ -175,6 +179,7 @@
       "deprecated": false,
       "patched": false,
       "patch_note": null,
+      "group": "infrastructure",
       "files_sha256": "3e76ae914b294e9095d4229d1ce37bd76fe37101eba44585471510ba06d3194c"
     },
     {
@@ -210,6 +215,7 @@
       "deprecated": false,
       "patched": false,
       "patch_note": null,
+      "group": "infrastructure",
       "files_sha256": "d8c5e674307e1a0b910b0108b8f12f754b98742b61334562db27546ea91ccbc2"
     },
     {
@@ -246,13 +252,14 @@
       "deprecated": false,
       "patched": false,
       "patch_note": null,
+      "group": "creative",
       "files_sha256": "17f7f4e44122fac7dcaa65e58af592878084f8713610b751a1bcd144ef9d2a7f"
     }
   ],
   "catalog": "skills",
-  "sequence": 1,
+  "sequence": 2,
   "signature": {
     "key_id": "a1a010f0d9aa64fe",
-    "ed25519": "bVCJ2DBojNTcHqULPfMeq-NZKsZC1M5Nt0XwM8JemD5Yg0okJGCZUzKZgGNuElKfyr5zZmNpEnOl9Lyr_JlfBg"
+    "ed25519": "cutQ-US0UmyXJ4A5mWy8gy0PU-k7Wf0otVjH7e_OxsWnUcCfHDi2J4AVjuT3yALGlAxnemlOYlsz1PyQU9i5AQ"
   }
 }
