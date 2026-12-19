@@ -1,6 +1,6 @@
 {
   "registry_version": "1",
-  "updated_at": "2026-12-19T18:16:11Z",
+  "updated_at": "2026-12-19T19:59:48Z",
   "platform_min_version": "1.2.0",
   "skills": [
     {
@@ -257,9 +257,9 @@
     }
   ],
   "catalog": "skills",
-  "sequence": 2,
+  "sequence": 3,
   "signature": {
     "key_id": "a1a010f0d9aa64fe",
-    "ed25519": "cutQ-US0UmyXJ4A5mWy8gy0PU-k7Wf0otVjH7e_OxsWnUcCfHDi2J4AVjuT3yALGlAxnemlOYlsz1PyQU9i5AQ"
+    "ed25519": "k9Z1gee6K6MdDVMuY5UiE6IX1Vpischia5Sc5jgplz-dli7o5LovO-Du4Mv_DPlD74DxNH47c7XJgnUVsGQ-CQ"
   }
 }

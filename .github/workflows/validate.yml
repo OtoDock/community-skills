@@ -5,8 +5,7 @@ name: Validate catalog
 # platform installs against (mcps/skill.schema.json of OtoDock/oto-dock,
 # fetched at the latest release and checked against its sha256: its id names
 # the release, so the two values move together after every publish, and the
-# platform's release gate reports a pin that lags). This file lives in the
-# PREP repo and is synced to the public catalog by dev/publish-catalog.sh.
+# platform's release gate reports a pin that lags).
 
 on:
   push:
